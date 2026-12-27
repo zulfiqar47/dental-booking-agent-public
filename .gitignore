@@ -1,0 +1,42 @@
+# .gitignore for the PUBLIC repo (SECURITY S1 and S10)
+# Everything here can be seen by anyone, so this list is stricter than the private one.
+
+# Secrets: passwords and keys. A public repo has no reason to hold any .env file.
+.env*
+*.env
+secrets/
+*.pem
+*.key
+
+# Data of any kind: it could hold patient or business details
+*.log
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.dump
+*.sql
+*.csv
+*.xlsx
+*.jsonl
+backups/
+
+# Unedited recordings can show real names or screens
+videos/raw/
+
+# Notes that are not cleaned up yet
+drafts/
+private/
+
+# Computer leftovers
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+.coverage.*
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

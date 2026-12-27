@@ -1,0 +1,15 @@
+# .pre-commit-config.yaml for the PUBLIC repo: password checks before every commit.
+# If one of them finds a problem, the commit is stopped.
+# SECURITY S12: the long code pins the tool to one exact, unchangeable version.
+
+repos:
+  # SECURITY S1: the first check reads what you are about to save.
+  # The second reads everything already saved.
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e  # v8.30.1
+    hooks:
+      - id: gitleaks
+        name: No secrets in this commit
+      - id: gitleaks
+        name: No secrets already saved
+        entry: gitleaks git --redact --verbose
